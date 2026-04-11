@@ -11,10 +11,12 @@ export default function Chat({ friendInfo, roomId }) {
     const session = useSession();
     const myInfo = session?.data?.user;
     const [messages, setMessages] = useState([]);
-    const [typingMsg, setTypingMsg] = useState("");
+    const [typingMsg, setTypingMsg] = useState(false);
     const [message, setMessage] = useState("");
     const messagesEndRef = useRef(null);
 
+
+    console.log(typingMsg)
     const lastSeenIndex = messages
         .map((msg, index) =>
             msg.seenBy?.includes(friendInfo?.id) ? index : -1
@@ -34,8 +36,8 @@ export default function Chat({ friendInfo, roomId }) {
         };
 
         const typingListener = (user) => {
-            setTypingMsg(`${user} is typing...`);
-            setTimeout(() => setTypingMsg(""), 2000);
+            setTypingMsg(true);
+            setTimeout(() => setTypingMsg(false), 2000);
         };
 
         socket.on("receive_message", receiveMessage);
@@ -172,7 +174,19 @@ export default function Chat({ friendInfo, roomId }) {
                         )
                     })}
                     {
-                        typingMsg && <div className="text-sm italic text-gray-400">{typingMsg}</div>
+                        typingMsg && (
+                            <div className="flex items-center gap-2 font-semibold italic text-gray-900">
+
+                                <div className="flex gap-1">
+                                    <span className="w-2 h-2 bg-gray-900 rounded-full animate-[bounce_0.8s_infinite] [animation-delay:-0.3s]"></span>
+                                    <span className="w-2 h-2 bg-gray-900 rounded-full animate-[bounce_0.8s_infinite] [animation-delay:-0.15s]"></span>
+                                    <span className="w-2 h-2 bg-gray-900 rounded-full animate-[bounce_0.8s_infinite]"></span>
+                                </div>
+
+                                <span className="animate-pulse">Typing...</span>
+
+                            </div>
+                        )
                     }
                     <div ref={messagesEndRef} />
                 </div>
