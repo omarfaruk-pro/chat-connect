@@ -136,7 +136,7 @@ export default function Chat({ friendInfo, roomId }) {
     return (
         <>
             <div className=" rounded-4xl text-white bg-gray-800 p-10 shadow">
-                <div className="flex gap-3 items-center">
+                <div className="flex gap-3 items-center mb-3">
                     {
                         friendInfo?.image ? <Image src={friendInfo?.image} width={48} height={48} alt={friendInfo?.name} className="w-12 h-12 rounded-full" /> : <FaUserSecret className="w-12 h-12 rounded-full" />
                     }

@@ -16,7 +16,7 @@ export default async function MyFriend() {
 
     return (
         <>
-            <div className="max-w-7xl mx-auto">
+            <div className="container">
                 {
                     !session ? <div className="text-center p-5 min-h-[80vh] flex flex-col items-center justify-center">
                         <h2 className="text-3xl font-bold mb-8">You are not logged in</h2>

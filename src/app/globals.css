@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+html{
+    @apply text-[13px] sm:text-[16px]
+}
 button,
 a {
     cursor: pointer;
@@ -8,4 +11,8 @@ a {
 button:disabled {
     cursor: default !important;
     opacity: .7 !important;
+}
+
+.container{
+    @apply mx-auto xl:max-w-7xl lg:max-w-5xl md:max-w-3xl sm:max-w-xl max-w-full px-2.5;
 }

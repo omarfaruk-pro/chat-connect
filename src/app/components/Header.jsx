@@ -6,10 +6,12 @@ import Image from 'next/image'
 import NavLink from './NavLink'
 import { getUserNotifications, updateActiveStatus } from '../actions/users/UserAction'
 import { useEffect, useState } from 'react'
+import { FaBars, FaXmark } from 'react-icons/fa6'
 
 
 export default function Header() {
     const { data, isPending } = useSession();
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [notification, setNotification] = useState({
         hasPendingFriend: false,
         hasUnseenMsg: false
@@ -30,12 +32,12 @@ export default function Header() {
     return (
         <>
             <header className='py-5'>
-                <div className="max-w-7xl mx-auto flex justify-between items-center">
+                <div className="container flex justify-between items-center">
                     <Link href="/" className="text-3xl font-bold uppercase text-yellow-600">
                         <Image src="/logo.png" width={150} height={50} alt="logo" className='w-40 rounded-sm' loading="eager" />
                     </Link>
-                    <nav>
-                        <ul className='flex gap-8'>
+                    <nav className={`absolute z-10 top-0 ${isMenuOpen ? 'left-0' : '-left-full'} w-80 h-screen bg-gray-800 lg:flex items-center justify-center transition-all p-10 lg:static lg:h-auto lg:w-auto lg:bg-transparent`}>
+                        <ul className={`flex flex-col lg:flex-row gap-8 `}>
                             <li><NavLink href="/friends">Friends</NavLink></li>
                             <li className='relative'><NavLink href="/friend-request">Friend Request
                                 {
@@ -70,6 +72,11 @@ export default function Header() {
                                 ) : <button onClick={handleSignOut}>Logout</button>
                             )
                         }
+                        <div className="lg:hidden">
+                            <button onClick={() => setIsMenuOpen(!isMenuOpen)}>{
+                                isMenuOpen ? <FaXmark className='text-2xl'/> : <FaBars className='text-2xl' />
+                            } </button>
+                        </div>
                     </div>
                 </div>
             </header>

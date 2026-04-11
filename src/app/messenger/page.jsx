@@ -23,7 +23,7 @@ export default async function MessengerPage({ searchParams }) {
     const friendInfo = await getFriendFromRoom(roomId, session?.user?.id);
     return (
         <>
-            <div className="grid grid-cols-4 gap-2 max-w-7xl mx-auto mt-8">
+            <div className="grid md:grid-cols-5 lg:grid-cols-4 gap-2 container mt-8">
                 <MessengerSidebar myId={session?.user?.id} />
                 <div className="col-span-3">
                     {

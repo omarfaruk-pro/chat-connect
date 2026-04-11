@@ -12,7 +12,7 @@ export default async function FriendSuggestion() {
     })
     const users = await getUsers(session?.user?.id);
     return (
-        <div className="rounded-2xl max-w-7xl mx-auto bg-gray-800 text-white">
+        <div className="rounded-2xl container bg-gray-800 text-white">
             <div className="p-5 divide-y space-y-5">
                 {
                     users.length === 0 && <div className="text-center p-5">

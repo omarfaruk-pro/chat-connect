@@ -15,7 +15,7 @@ export default async function PendingFriend() {
     const friendsReq = await getPendingRequests(session?.user?.id);
     return (
         <>
-            <div className="max-w-7xl mx-auto rounded-2xl bg-gray-800 text-white">
+            <div className="container rounded-2xl bg-gray-800 text-white">
                 <div className="p-5 divide-y">
                     {
                         friendsReq.length === 0 && <div className="text-center p-5">
